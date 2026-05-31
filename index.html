@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BANANALOG</title>
+    <meta name="theme-color" content="#fffdf7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="BANANALOG" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/app/icon-192.png" />
+    <link rel="stylesheet" href="styles.css?v=5" />
+  </head>
+  <body>
+    <main class="phone-shell" aria-label="BANANALOG prototype">
+      <section class="splash-screen" id="splashScreen" aria-label="BANANALOG splash">
+        <img class="splash-image" src="assets/app/splash.png" alt="BANANALOG" />
+      </section>
+
+      <section class="screen active" id="screen-tip">
+        <header class="topbar">
+          <div>
+            <p class="brand">BANANALOG</p>
+            <h1>&#36873;&#19968;&#24352;&#20170;&#22825;&#12290;</h1>
+          </div>
+          <button class="tip-back-button" id="tipBackButton" type="button" aria-label="back to tip history">&#8249;</button>
+          <button class="new-tip-button" id="newTipButton" type="button" aria-label="new tip">+</button>
+        </header>
+
+        <div class="date-block">
+          <span id="timeText">02:14 AM</span>
+          <span id="dayText">Thursday</span>
+          <span id="dateText">05.28</span>
+        </div>
+
+        <section class="paper-stage" id="paperStage">
+          <button class="paper paper-a selected" data-style="plain" type="button">
+            <span class="paper-time">02:14 AM</span>
+            <span class="paper-lines" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+          </button>
+          <button class="paper paper-b" data-style="note" type="button">
+            <span class="paper-time">05.28</span>
+            <span class="paper-scribble">between<br />fresh<br />and gone</span>
+          </button>
+          <button class="paper paper-c" data-style="memo" type="button">
+            <span class="paper-time">memo</span>
+          </button>
+        </section>
+
+        <section class="composer open" id="composer" aria-label="write tip">
+          <input id="tipTitleInput" class="tip-title-input" maxlength="40" value="TODAY" aria-label="tip title" />
+          <textarea id="tipInput" maxlength="220" placeholder="&#20170;&#22825;&#36824;&#27809;&#26377;&#32440;&#22242;"></textarea>
+          <div class="attachment-toolbar" aria-label="paper attachments">
+            <button id="imageButton" type="button">+ &#22270;&#29255;</button>
+            <button id="videoButton" type="button">+ &#35270;&#39057;</button>
+            <button id="musicButton" type="button">+ &#38899;&#20048;</button>
+          </div>
+          <input id="imageInput" type="file" accept="image/*" hidden />
+          <input id="videoInput" type="file" accept="video/*" hidden />
+          <div class="attachment-preview" id="attachmentPreview" aria-live="polite"></div>
+          <section class="music-panel" id="musicPanel" aria-label="share music">
+            <label class="music-search">
+              <span>music</span>
+              <input id="musicSearchInput" type="search" placeholder="&#25628;&#32034;&#38899;&#20048;" />
+            </label>
+            <div class="music-results" id="musicResults"></div>
+          </section>
+          <div class="composer-actions">
+            <span id="charCount"></span>
+            <button id="sendTip" type="button">&#21457;&#36865;</button>
+          </div>
+        </section>
+
+        <section class="tip-feed" id="tipFeed" aria-label="paper history"></section>
+      </section>
+
+      <section class="screen" id="screen-search">
+        <header class="topbar">
+          <div>
+            <p class="brand">BANANALOG</p>
+            <h1>&#20070;&#24433;&#38899;&#35760;&#24405;&#12290;</h1>
+          </div>
+        </header>
+
+        <form class="search-box" id="workSearchForm">
+          <label>
+            <span>search</span>
+            <input id="workSearch" type="search" placeholder="&#30005;&#24433;&#12289;&#20070;&#12289;&#38899;&#20048;" />
+          </label>
+          <button id="workSearchButton" type="submit" aria-label="search">&#8981;</button>
+        </form>
+
+        <section class="work-list" id="workList" aria-label="search result"></section>
+
+        <section class="detail-panel" id="detailPanel" aria-label="work detail"></section>
+
+        <section class="rating-panel" id="ratingPanel">
+          <p class="eyebrow">BANANA INDEX</p>
+          <h2 id="selectedTitle">&#37325;&#24198;&#26862;&#26519;</h2>
+          <div class="banana-picker" id="bananaPicker" aria-label="banana score picker"></div>
+          <label class="archive-select">
+            <span>&#26723;&#26696;&#30418;</span>
+            <select id="archiveSelect"></select>
+          </label>
+          <textarea id="ratingNote" maxlength="220" placeholder="&#20889;&#19968;&#27573;&#24433;&#35780;&#25110;&#20313;&#21619;&#12290;"></textarea>
+          <button id="saveRating" type="button">&#23384;&#20837;&#26723;&#26696;</button>
+        </section>
+      </section>
+
+      <section class="screen" id="screen-archive">
+        <header class="topbar">
+          <div>
+            <p class="brand">BANANALOG</p>
+            <h1>&#26723;&#26696;</h1>
+          </div>
+          <div class="avatar" aria-label="anonymous avatar"></div>
+        </header>
+
+        <section class="stats-grid">
+          <div>
+            <strong id="tipTotal">0</strong>
+            <span>tips</span>
+          </div>
+          <div>
+            <strong id="ratingTotal">0</strong>
+            <span>ratings</span>
+          </div>
+          <div>
+            <strong id="avgScore">-</strong>
+            <span>avg</span>
+          </div>
+        </section>
+
+        <section class="profile-editor">
+          <p class="eyebrow">PROFILE</p>
+          <div class="profile-row">
+            <button class="profile-avatar-button" id="profileAvatarButton" type="button" aria-label="upload avatar">
+              <span id="profileAvatarPreview"></span>
+            </button>
+            <label>
+              <span>&#29992;&#25143;&#21517;</span>
+              <input id="profileNameInput" type="text" maxlength="18" placeholder="BANANALOG" />
+            </label>
+          </div>
+          <input id="profileAvatarInput" type="file" accept="image/*" hidden />
+          <button id="saveProfileButton" type="button">&#20445;&#23384;</button>
+        </section>
+
+        <section class="archive-section">
+          <p class="eyebrow">BOXES</p>
+          <div class="archive-create">
+            <input id="archiveNameInput" type="text" maxlength="18" placeholder="top10 / &#26257;&#20551;&#29255;&#21333;" />
+            <button id="createArchiveButton" type="button">&#26032;&#24314;</button>
+          </div>
+          <div id="archiveBoxes" class="archive-boxes"></div>
+        </section>
+
+        <section class="archive-section">
+          <p class="eyebrow" id="activeArchiveTitle">RATED</p>
+          <div id="ratingHistory" class="history-list"></div>
+        </section>
+
+        <div id="tipHistory" hidden></div>
+      </section>
+
+      <section class="screen" id="screen-letter">
+        <header class="topbar">
+          <div>
+            <p class="brand">BANANALOG</p>
+            <h1>letter</h1>
+          </div>
+          <span class="letter-code" id="userCodeText">#0001</span>
+        </header>
+
+        <section class="mailbox-hero">
+          <div class="mailbox-lid"></div>
+          <div class="mailbox-body">
+            <span></span>
+          </div>
+        </section>
+
+        <section class="letter-tabs">
+          <button class="active" id="inboxTab" type="button">收信</button>
+          <button id="writeTab" type="button">寄信</button>
+        </section>
+
+        <section class="letter-panel active" id="inboxPanel">
+          <button id="receiveLetterButton" type="button">收一封信</button>
+          <div class="letter-list" id="letterInbox"></div>
+        </section>
+
+        <section class="letter-panel" id="writePanel">
+          <div class="letter-mode">
+            <button class="active" id="directLetterMode" type="button">寄给编号</button>
+            <button id="randomLetterMode" type="button">随机寄出</button>
+          </div>
+          <input id="letterToInput" type="text" maxlength="8" placeholder="#0001" />
+          <input id="letterTitleInput" type="text" maxlength="40" placeholder="标题" />
+          <textarea id="letterBodyInput" maxlength="800" placeholder="写一封慢一点的信。"></textarea>
+          <input id="letterSignInput" type="text" maxlength="24" placeholder="落款" />
+          <input id="letterLinkInput" type="url" placeholder="链接" />
+          <div class="attachment-toolbar">
+            <button id="letterImageButton" type="button">+ 图片</button>
+            <button id="letterVideoButton" type="button">+ 视频</button>
+            <button id="letterMusicButton" type="button">+ 音乐</button>
+          </div>
+          <input id="letterImageInput" type="file" accept="image/*" hidden />
+          <input id="letterVideoInput" type="file" accept="video/*" hidden />
+          <div class="attachment-preview" id="letterAttachmentPreview"></div>
+          <button id="sendLetterButton" type="button">寄出</button>
+        </section>
+      </section>
+
+      <nav class="bottom-nav" aria-label="bottom navigation">
+        <button class="nav-item active" data-target="screen-tip" onclick="window.banalogShowScreen && window.banalogShowScreen('screen-tip')" type="button">
+          <span class="nav-icon">&#9675;</span>
+          <span>tip</span>
+        </button>
+        <button class="nav-item" data-target="screen-search" onclick="window.banalogShowScreen && window.banalogShowScreen('screen-search')" type="button">
+          <span class="nav-icon">&#8981;</span>
+          <span>search</span>
+        </button>
+        <button class="nav-item" data-target="screen-letter" onclick="window.banalogShowScreen && window.banalogShowScreen('screen-letter')" type="button">
+          <span class="nav-icon">&#9993;</span>
+          <span>letter</span>
+        </button>
+        <button class="nav-item" data-target="screen-archive" onclick="window.banalogShowScreen && window.banalogShowScreen('screen-archive')" type="button">
+          <span class="nav-icon">&#9633;</span>
+          <span>file</span>
+        </button>
+      </nav>
+
+      <div class="poster-modal" id="posterModal" aria-hidden="true">
+        <button id="posterModalClose" type="button" aria-label="close">&#215;</button>
+        <img id="posterModalImage" alt="poster preview" />
+      </div>
+    </main>
+
+    <script>
+      window.banalogShowScreen = function (id) {
+        document.querySelectorAll(".screen").forEach(function (screen) {
+          screen.classList.toggle("active", screen.id === id);
+        });
+        document.querySelectorAll(".nav-item").forEach(function (item) {
+          item.classList.toggle("active", item.dataset.target === id);
+        });
+      };
+    </script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (registrations) {
+          registrations.forEach(function (registration) {
+            registration.unregister();
+          });
+        });
+      }
+      if ("caches" in window) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (key) {
+            caches.delete(key);
+          });
+        });
+      }
+    </script>
+    <script src="app.js?v=5"></script>
+  </body>
+</html>
